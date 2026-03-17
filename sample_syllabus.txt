@@ -1,0 +1,21 @@
+CS101: Introduction to Computer Science
+Instructor: Dr. Smith
+Email: smith@example.edu
+
+Course Description:
+This course provides an introduction to the fundamental concepts of computer science.
+
+Grading Policy:
+- Assignments: 40%
+- Midterm: 30%
+- Final Exam: 30%
+
+Late Policy:
+Late assignments will be penalized 10% per day.
+
+Schedule:
+Week 1: Introduction to Programming
+Week 2: Data Types and Variables
+Week 3: Control Flow
+Week 4: Functions
+Week 5: Arrays and Lists

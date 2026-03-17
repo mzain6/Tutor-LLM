@@ -1,0 +1,8 @@
+from google import genai
+import os
+
+client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"])
+
+for m in client.models.list():
+    if 'embedContent' in m.supported_generation_methods:
+        print(m.name)

@@ -2,12 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <title>Syllabus AI</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <main class="card">
+      <h1>Syllabus AI</h1>
+
+      <section class="section">
+        <label for="syllabus">Upload syllabus (PDF or TXT)</label>
+        <input id="syllabus" type="file" accept=".pdf,.txt" />
+        <button id="uploadBtn" type="button">Upload</button>
+        <p id="uploadStatus" class="muted"></p>
+      </section>
+
+      <section id="messages" class="section messages"></section>
+
+      <form id="chatForm" class="section row">
+        <input id="question" type="text" placeholder="Upload a syllabus first" disabled />
+        <button id="sendBtn" type="submit" disabled>Send</button>
+      </form>
+    </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

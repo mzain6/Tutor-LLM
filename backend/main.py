@@ -1,10 +1,17 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import shutil
 import os
 import tempfile
-from rag_pipeline import process_document, answer_question
+from pathlib import Path
+
+
+def get_rag_functions():
+    # Import lazily so the API can still boot if optional native deps fail at startup.
+    from rag_pipeline import process_document, answer_question
+    return process_document, answer_question
 
 app = FastAPI(title="Syllabus QA API")
 
@@ -27,6 +34,8 @@ async def upload_syllabus(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Only PDF and TXT files are supported.")
     
     try:
+        process_document, _ = get_rag_functions()
+
         # Save uploaded file temporarily
         suffix = os.path.splitext(file.filename)[1]
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp_file:
@@ -46,7 +55,19 @@ async def upload_syllabus(file: UploadFile = File(...)):
 @app.post("/chat")
 async def chat(request: QuestionRequest):
     try:
+        _, answer_question = get_rag_functions()
         answer = answer_question(request.session_id, request.question)
         return {"answer": answer}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error generating answer: {str(e)}")
+
+
+# Serve frontend from FastAPI so Vite is optional.
+project_root = Path(__file__).resolve().parent.parent
+dist_dir = project_root / "frontend" / "dist"
+source_static_dir = project_root / "frontend"
+
+if dist_dir.exists():
+    app.mount("/", StaticFiles(directory=str(dist_dir), html=True), name="frontend")
+elif source_static_dir.exists():
+    app.mount("/", StaticFiles(directory=str(source_static_dir), html=True), name="frontend")
